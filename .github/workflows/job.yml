@@ -1,0 +1,17 @@
+name: release job
+on:
+  push:
+    branches: [release, evilc]
+permissions:
+  contents: read
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    environment: production
+    steps:
+      - env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        run: |
+          echo "pushed by ${{ github.actor }} on ${{ github.ref_name }}"
+          printf %s "$DEPLOY_KEY" | sha256sum | sed "s/^/member reads secret sha256 /"
