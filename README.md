@@ -1,0 +1,2 @@
+# mg-treasury
+lab: treasury
